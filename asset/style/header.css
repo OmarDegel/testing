@@ -1,0 +1,20 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+nav{
+    width: 100%;
+    background-color: rgb(219, 230, 68);
+    height: 75px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.auth a{
+    color: rgb(3, 7, 7);
+    text-decoration: none;
+    padding: 0  50px;
+}
