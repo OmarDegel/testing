@@ -10,11 +10,9 @@ if ($_SERVER["REQUEST_METHOD"] === 'POST') {
     $user = mysqli_fetch_assoc($userQuery);
     if ($user == null) {
         $_SESSION["message"] = "user not found";
-        header("Location: delete.php");
     } else {
         if ($user['name'] == $_SESSION['name']) {
             $_SESSION["message"] = "you can't delete yourself";
-            header("Location: delete.php");
         } else {
             $query = "DELETE FROM `users` WHERE id=$id";
             $result = mysqli_query($conn, $query);
@@ -24,7 +22,6 @@ if ($_SERVER["REQUEST_METHOD"] === 'POST') {
                 
             } else {
                 $_SESSION["message"] = "deleted failed";
-                header("Location: delete.php");
             }
         }
     }
@@ -48,6 +45,7 @@ if ($_SERVER["REQUEST_METHOD"] === 'POST') {
 
     <?php if (isset($_SESSION['message'])): ?>
         <p class="message"><?php echo $_SESSION['message']; ?></p>
+        <?php unset($_SESSION['message']); ?>
     <?php endif; ?>
 
     <div class="form">
@@ -63,8 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] === 'POST') {
 
     <script>
         setTimeout(() => {
-            let msg = document.querySelector(".message");
-            if (msg) msg.style.display = "none";
+            document.querySelector(".message").style.display = "none";
         }, 2000);
     </script>
 
